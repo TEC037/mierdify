@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Pide comida en línea de restaurantes locales para entrega o recogida. Navega menús, lee reseñas y encuentra grandes ofertas en Menufy.com.">
+    <title>Restaurantes - Entrega y Recogida - Pide en Línea - Menufy</title>
+
+    <!-- 
+        --- INICIO DE ESTILOS CSS ---
+        Esta sección contiene todos los estilos visuales de la página.
+        Se utilizan selectores de clase para aplicar estilos a elementos específicos
+        y media queries para adaptar el diseño a diferentes tamaños de pantalla (diseño responsivo).
+    -->
+    <style>
+        /* Reseteo básico de CSS para eliminar márgenes y rellenos predeterminados del navegador */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Estilos generales para el cuerpo de la página */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Contenedor principal de la aplicación */
+        .App {
+            text-align: center;
+        }
+        
+        /* Estilos para el encabezado (Header) */
+        .Header {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Sombra sutil para dar profundidad */
+            position: relative;
+            z-index: 1000; /* Asegura que el encabezado esté por encima de otros elementos */
+        }
+        
+        /* Contenedor interno del encabezado para limitar el ancho y centrar el contenido */
+        .Header__Container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between; /* Distribuye los elementos a los extremos */
+            align-items: center; /* Centra verticalmente los elementos */
+            padding: 0 2rem;
+        }
+        
+        /* Estilos para el logo en el encabezado */
+        .Header__Logo img {
+            height: 40px; /* Altura fija para el logo */
+        }
+        
+        /* Estilos para el enlace "Tienes un Restaurante?" en el encabezado */
+        .Header__Link {
+            color: #007bff;
+            text-decoration: none; /* Elimina el subrayado predeterminado */
+            font-weight: 600; /* Texto en negrita */
+            padding: 0.5rem 1rem;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            transition: all 0.3s ease; /* Transición suave para efectos hover */
+        }
+        
+        /* Efecto hover para el enlace del encabezado */
+        .Header__Link:hover {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        /* Sección principal (Hero) con imagen de fondo y contenido centrado */
+        .Hero {
+            /* Fondo con gradiente y una imagen SVG incrustada (data URI) */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff6b35" width="1200" height="600"/><circle fill="%23ffa500" cx="300" cy="150" r="80"/><circle fill="%23ff8c00" cx="900" cy="400" r="100"/><rect fill="%23228b22" x="100" y="300" width="200" height="100" rx="10"/></svg>');
+            background-size: cover; /* Cubre todo el área */
+            background-position: center; /* Centra la imagen de fondo */
+            color: white; /* Color de texto blanco */
+            padding: 4rem 0;
+            min-height: 400px;
+            display: flex;
+            align-items: center; /* Centra verticalmente el contenido */
+        }
+        
+        /* Contenedor interno de la sección Hero */
+        .Hero__Container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Título principal de la sección Hero */
+        .Hero__Title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Sombra para el texto */
+        }
+        
+        /* Contenedor del formulario de búsqueda en la sección Hero */
+        .Hero__Search {
+            display: flex; /* Usa flexbox para alinear los elementos del formulario */
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        /* Contenedor del campo de entrada de búsqueda */
+        .Hero__SearchInput {
+            flex: 1; /* Ocupa el espacio disponible */
+            position: relative;
+        }
+        
+        /* Botón de ubicación dentro del campo de búsqueda */
+        .Hero__SearchInputButton {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%); /* Centra verticalmente el botón */
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* Campo de entrada de texto de búsqueda */
+        .Hero__SearchInput input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem; /* Relleno, dejando espacio para el botón de ubicación */
+            border: none;
+            font-size: 1rem;
+            outline: none; /* Elimina el contorno al enfocar */
+        }
+        
+        /* Contenedor del menú desplegable de tipo de servicio */
+        .Hero__SearchSelect select {
+            padding: 1rem;
+            border: none;
+            background: #f8f9fa;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        /* Botón de búsqueda principal */
+        .Hero__SearchButton {
+            background: #28a745; /* Color de fondo verde */
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Efecto hover para el botón de búsqueda */
+        .Hero__SearchButton:hover {
+            background: #218838;
+        }
+        
+        /* Contenedor de los enlaces a las aplicaciones móviles */
+        .Hero__AppLinks {
+            display: flex;
+            justify-content: center; /* Centra los enlaces horizontalmente */
+            gap: 1rem; /* Espacio entre los enlaces */
+        }
+        
+        /* Estilos para las imágenes de los enlaces a las aplicaciones */
+        .Hero__AppLinks img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Efecto hover para las imágenes de los enlaces a las aplicaciones */
+        .Hero__AppLinks img:hover {
+            transform: scale(1.05); /* Ligeramente más grande al pasar el ratón */
+        }
+        
+        /* Sección de contenido principal */
+        .Content {
+            padding: 4rem 0;
+            background: #f8f9fa; /* Fondo gris claro */
+        }
+        
+        /* Contenedor interno de la sección de contenido */
+        .Content__Container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Título de las subsecciones de contenido */
+        .Content__Title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        /* Texto general en la sección de contenido */
+        .Content__Text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+        
+        /* Contenedor de los iconos de métodos de pago */
+        .Content__Payments {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap; /* Permite que los iconos se envuelvan en varias líneas */
+        }
+        
+        /* Estilos para las imágenes de los métodos de pago */
+        .Content__Payments img {
+            height: 40px;
+            filter: grayscale(100%); /* Iconos en escala de grises por defecto */
+            transition: filter 0.3s ease;
+        }
+        
+        /* Efecto hover para los iconos de métodos de pago (color al pasar el ratón) */
+        .Content__Payments img:hover {
+            filter: grayscale(0%);
+        }
+        
+        /* Contenedor de las ubicaciones (grid layout) */
+        .Content__Locations {
+            display: grid;
+            /* Columnas que se ajustan automáticamente, con un ancho mínimo de 250px */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        /* Columna individual de ubicaciones */
+        .Content__LocationColumn {
+            display: flex;
+            flex-direction: column; /* Elementos apilados verticalmente */
+            gap: 0.5rem;
+        }
+        
+        /* Estilos para los enlaces de ubicación */
+        .Content__LocationColumn a {
+            color: #007bff;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Efecto hover para los enlaces de ubicación */
+        .Content__LocationColumn a:hover {
+            background-color: #e9ecef;
+        }
+        
+        /* Pie de página (Footer) */
+        .Footer {
+            background: #343a40; /* Fondo gris oscuro */
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        /* Contenedor interno del pie de página (grid layout) */
+        .Footer__Container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            /* Columnas que se ajustan automáticamente */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Títulos de las columnas del pie de página */
+        .Footer__Title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        /* Estilos para los enlaces en las columnas del pie de página */
+        .Footer__Column a {
+            color: #adb5bd; /* Color gris claro */
+            text-decoration: none;
+            display: block; /* Cada enlace ocupa su propia línea */
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        /* Efecto hover para los enlaces del pie de página */
+        .Footer__Column a:hover {
+            color: #fff;
+        }
+        
+        /* Contenedor de los enlaces a redes sociales */
+        .Footer__SocialLink {
+            display: inline-block;
+            margin-right: 1rem;
+        }
+        
+        /* Ajuste del tamaño de los iconos de redes sociales en el pie de página para mejorar la visibilidad y la interacción. */
+        .Footer__SocialLink img {
+            width: 32px; /* Define el ancho del icono */
+            height: 32px; /* Define la altura del icono */
+            vertical-align: middle; /* Alinea el icono verticalmente con el texto si lo hubiera */
+        }
+        
+        /* Sección de derechos de autor en el pie de página */
+        .Footer__Copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #495057; /* Línea divisoria */
+            color: #adb5bd;
+        }
+        
+        /* 
+            --- MEDIA QUERIES (Diseño Responsivo) ---
+            Estos estilos se aplican cuando el ancho de la pantalla es de 768px o menos,
+            adaptando el diseño para dispositivos móviles.
+        */
+        @media (max-width: 768px) {
+            .Hero__Title {
+                font-size: 2rem; /* Reduce el tamaño del título principal */
+            }
+            
+            .Hero__Search {
+                flex-direction: column; /* Apila los elementos del formulario de búsqueda verticalmente */
+            }
+            
+            .Hero__SearchButton {
+                border-radius: 0 0 8px 8px; /* Ajusta el borde del botón de búsqueda */
+            }
+            
+            .Content__Locations {
+                grid-template-columns: 1fr; /* Una sola columna para las ubicaciones */
+            }
+        }
+    </style>
+    <!-- --- FIN DE ESTILOS CSS --- -->
+</head>
+<body>
+    <!-- 
+        --- INICIO DE LA ESTRUCTURA HTML ---
+        Esta sección define el contenido y la disposición de la página web.
+        Está organizada en secciones principales como el encabezado, la sección hero,
+        el contenido principal y el pie de página.
+    -->
+    <div id="root">
+        <div class="App">
+            <!-- Sección del Encabezado (Header) -->
+            <div class="Header">
+                <div class="Header__Container">
+                    <a class="Header__Logo" href="/">
+                        <!-- Logo de Menufy incrustado como SVG (data URI) -->
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'><text x='10' y='35' font-family='Arial, sans-serif' font-size='24' font-weight='bold' fill='%2328a745'>Menufy</text></svg>" alt="Menufy">
+                    </a>
+                    <div class="Header__Right">
+                        <a class="Header__Link" href="/restaurant-signup">¿Tienes un Restaurante?</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección Hero (principal) -->
+            <div class="Hero">
+                <div class="Hero__Container">
+                    <h1 class="Hero__Title">¿Hambriento? ¡Pide Comida en Línea!</h1>
+                    <!-- Formulario de búsqueda de restaurantes -->
+                    <form class="Hero__Search">
+                        <div class="Hero__SearchInput">
+                            <button type="button" class="Hero__SearchInputButton" aria-label="Usar Mi Ubicación">📍</button>
+                            <input type="text" placeholder="Ingresa tu dirección" aria-label="Ingresa tu dirección" style="">
+                        </div>
+                        <div class="Hero__SearchSelect">
+                            <select aria-label="Seleccionar tipo de servicio">
+                                <option value="delivery-carryout">Entrega y Recogida</option>
+                                <option value="delivery">Entrega</option>
+                                <option value="carryout">Recogida</option>
+                            </select>
+                        </div>
+                        <button class="Hero__SearchButton" type="submit">Buscar Restaurantes</button>
+                    </form>
+                    <!-- Enlaces a las aplicaciones móviles -->
+                    <div class="Hero__AppLinks">
+                        <a href="https://apps.apple.com/us/app/menufy/id1454504770" target="_blank" rel="noopener noreferrer">
+                            <!-- Icono de App Store incrustado como SVG -->
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'><rect width='120' height='40' rx='6' fill='%23000'/><text x='60' y='15' text-anchor='middle' fill='white' font-size='8'>Disponible en</text><text x='60' y='28' text-anchor='middle' fill='white' font-size='12' font-weight='bold'>App Store</text></svg>" alt="Descargar en App Store">
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.menufy.android" target="_blank" rel="noopener noreferrer">
+                            <!-- Icono de Google Play incrustado como SVG -->
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'><rect width='120' height='40' rx='6' fill='%23000'/><text x='60' y='15' text-anchor='middle' fill='white' font-size='8'>Disponible en</text><text x='60' y='28' text-anchor='middle' fill='white' font-size='12' font-weight='bold'>Google Play</text></svg>" alt="Descargar en Google Play">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Contenido Principal -->
+            <div class="Content">
+                <div class="Content__Container">
+                    <h2 class="Content__Title">Métodos de Pago Aceptados</h2>
+                    <p class="Content__Text">Paga de forma segura con tus métodos de pago favoritos</p>
+                    <!-- Iconos de métodos de pago -->
+                    <div class="Content__Payments">
+                        <!-- Visa -->
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50'><rect width='80' height='50' rx='4' fill='%23ffffff' stroke='%23ddd'/><text x='40' y='30' text-anchor='middle' fill='%231a1f71' font-size='14' font-weight='bold'>VISA</text></svg>" alt="Visa">
+                        <!-- Mastercard -->
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50'><rect width='80' height='50' rx='4' fill='%23ffffff' stroke='%23ddd'/><circle cx='30' cy='25' r='12' fill='%23eb001b'/><circle cx='50' cy='25' r='12' fill='%23f79e1b'/></svg>" alt="Mastercard">
+                        <!-- American Express -->
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50'><rect width='80' height='50' rx='4' fill='%23006fcf'/><text x='40' y='30' text-anchor='middle' fill='white' font-size='10' font-weight='bold'>AMEX</text></svg>" alt="American Express">
+                        <!-- PayPal -->
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50'><rect width='80' height='50' rx='4' fill='%23ffffff' stroke='%23ddd'/><text x='40' y='30' text-anchor='middle' fill='%23003087' font-size='12' font-weight='bold'>PayPal</text></svg>" alt="PayPal">
+                    </div>
+                    
+                    <h2 class="Content__Title">Ciudades Populares</h2>
+                    <p class="Content__Text">Encuentra restaurantes en estas ubicaciones populares</p>
+                    <!-- Grid de ubicaciones -->
+                    <div class="Content__Locations">
+                        <div class="Content__LocationColumn">
+                            <a href="/ciudad-de-mexico">Ciudad de México</a>
+                            <a href="/guadalajara">Guadalajara</a>
+                            <a href="/monterrey">Monterrey</a>
+                            <a href="/puebla">Puebla</a>
+                            <a href="/tijuana">Tijuana</a>
+                        </div>
+                        <div class="Content__LocationColumn">
+                            <a href="/leon">León</a>
+                            <a href="/juarez">Ciudad Juárez</a>
+                            <a href="/torreon">Torreón</a>
+                            <a href="/queretaro">Querétaro</a>
+                            <a href="/san-luis-potosi">San Luis Potosí</a>
+                        </div>
+                        <div class="Content__LocationColumn">
+                            <a href="/merida">Mérida</a>
+                            <a href="/mexicali">Mexicali</a>
+                            <a href="/aguascalientes">Aguascalientes</a>
+                            <a href="/cuernavaca">Cuernavaca</a>
+                            <a href="/saltillo">Saltillo</a>
+                        </div>
+                        <div class="Content__LocationColumn">
+                            <a href="/xalapa">Xalapa</a>
+                            <a href="/tampico">Tampico</a>
+                            <a href="/irapuato">Irapuato</a>
+                            <a href="/reynosa">Reynosa</a>
+                            <a href="/tuxtla-gutierrez">Tuxtla Gutiérrez</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pie de Página (Footer) -->
+            <div class="Footer">
+                <div class="Footer__Container">
+                    <!-- Columna de Empresa -->
+                    <div class="Footer__Column">
+                        <h3 class="Footer__Title">Empresa</h3>
+                        <a href="/acerca-de">Acerca de Nosotros</a>
+                        <a href="/carreras">Carreras</a>
+                        <a href="/prensa">Prensa</a>
+                        <a href="/blog">Blog</a>
+                        <a href="/contacto">Contacto</a>
+                    </div>
+                    
+                    <!-- Columna de Restaurantes -->
+                    <div class="Footer__Column">
+                        <h3 class="Footer__Title">Para Restaurantes</h3>
+                        <a href="/restaurant-signup">Únete a Menufy</a>
+                        <a href="/restaurant-login">Portal de Restaurantes</a>
+                        <a href="/marketing">Marketing</a>
+                        <a href="/soporte-restaurantes">Soporte</a>
+                    </div>
+                    
+                    <!-- Columna de Clientes -->
+                    <div class="Footer__Column">
+                        <h3 class="Footer__Title">Para Clientes</h3>
+                        <a href="/como-funciona">Cómo Funciona</a>
+                        <a href="/ayuda">Centro de Ayuda</a>
+                        <a href="/cuenta">Mi Cuenta</a>
+                        <a href="/promociones">Promociones</a>
+                    </div>
+                    
+                    <!-- Columna de Redes Sociales -->
+                    <div class="Footer__Column">
+                        <h3 class="Footer__Title">Síguenos</h3>
+                        <div>
+                            <a href="https://facebook.com/menufy" target="_blank" rel="noopener noreferrer" class="Footer__SocialLink">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/></svg>" alt="Facebook">
+                            </a>
+                            <a href="https://twitter.com/menufy" target="_blank" rel="noopener noreferrer" class="Footer__SocialLink">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z'/></svg>" alt="Twitter">
+                            </a>
+                            <a href="https://instagram.com/menufy" target="_blank" rel="noopener noreferrer" class="Footer__SocialLink">
+                                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'/></svg>" alt="Instagram">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sección de derechos de autor -->
+                <div class="Footer__Copyright">
+                    <p>© 2024 Menufy. Todos los derechos reservados. | <a href="/privacidad" style="color: #adb5bd;">Política de Privacidad</a> | <a href="/terminos" style="color: #adb5bd;">Términos de Servicio</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript básico para funcionalidad del formulario -->
+    <script>
+        // Funcionalidad del botón de ubicación
+        document.querySelector('.Hero__SearchInputButton').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    // En una aplicación real, aquí se haría una llamada a una API de geocodificación inversa
+                    alert('Ubicación detectada. En una aplicación real, esto llenaría automáticamente el campo de dirección.');
+                }, function(error) {
+                    alert('No se pudo obtener la ubicación. Por favor, ingresa tu dirección manualmente.');
+                });
+            } else {
+                alert('La geolocalización no es compatible con este navegador.');
+            }
+        });
+
+        // Funcionalidad del formulario de búsqueda
+        document.querySelector('.Hero__Search').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const address = document.querySelector('.Hero__SearchInput input').value;
+            const serviceType = document.querySelector('.Hero__SearchSelect select').value;
+            
+            if (!address.trim()) {
+                alert('Por favor, ingresa una dirección para buscar restaurantes.');
+                return;
+            }
+            
+            // En una aplicación real, aquí se redirigiría a la página de resultados
+            alert(`Buscando restaurantes en: ${address} para ${serviceType}`);
+        });
+    </script>
+
+
+
+</body></html>
